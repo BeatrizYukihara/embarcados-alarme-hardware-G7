@@ -1,0 +1,19 @@
+# vivado
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.ip_user_files/
+*.gen/
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.*
+webtalk*
+# arduino
+secrets.h
+build/
+# sistema
+.DS_Store
+Thumbs.db
