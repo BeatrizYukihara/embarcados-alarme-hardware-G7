@@ -9,6 +9,7 @@ A parte web (ponte MQTT, banco e painel) fica em [embarcados-alarme-web-G7](http
 
 - `bibliotecas/` - IPs próprios usados no Block Design
 - `vivado/` - Block Design, XDC e script que recria o projeto
+- `sim/` - testbenches
 - `maquete/` - fotos e renders da maquete em MDF 3 mm
 
 ## Bibliotecas
@@ -38,4 +39,7 @@ O script cria o projeto em `build/`, aponta para `bibliotecas/`, monta o Block D
 - `Projeto_SE_bd.tcl` - Block Design exportado (`write_bd_tcl`)
 - `Projeto_SE.bd` - Block Design original
 - `Projeto_SE_wrapper.vhd` - top gerado a partir do BD
+- `display_estado.vhd` - mostra d / A / U no display (desarmada, armada, disparo)
 - `pinos.xdc` - pinos da Basys 3
+
+Timing: WNS +0,533 ns depois do registrador no `Medidor_Comodo` (antes -0,085 ns).
