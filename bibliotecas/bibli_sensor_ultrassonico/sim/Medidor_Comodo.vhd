@@ -2,7 +2,7 @@
 -- Medidor_Comodo
 --
 --  CALIBRANDO  : faz 3 rodadas de medicao (3 leituras validas do sensor).
---                Se as 3 leituras diferirem mais que 1/2^TOL_SHIFT (12,5 %),
+--  VERIFICA    : se as 3 leituras diferirem mais que 1/2^TOL_SHIFT (12,5 %),
 --                alguem se mexeu durante a calibracao -> descarta e recomeca.
 --  DIVIDINDO   : base = soma / 3  (divisao serial, 24 ciclos de clock)
 --  MONITORANDO : compara cada leitura com o limiar (base - base/2^LIM_SHIFT).
@@ -10,6 +10,9 @@
 --                na frente -> alerta fica ligado por HOLD_CICLOS.
 --
 --  reset (pulso de 1 ciclo) apaga a distancia e volta para CALIBRANDO.
+--
+--  A leitura e a checagem de faixa passam por um registrador (leit_r/novo_r)
+--  antes da MEF, para fechar o timing a 100 MHz (atraso de 1 ciclo).
 --
 --  Unidade das leituras: ciclos de clock do echo (10 ns a 100 MHz).
 --  Conversao usada no projeto (igual ao gerador_cte): cm = ciclos * 17 / 100000.
@@ -41,7 +44,7 @@ end Medidor_Comodo;
 
 architecture Behavioral of Medidor_Comodo is
 
-    type estado_t is (CALIBRANDO, DIVIDINDO, MONITORANDO);
+    type estado_t is (CALIBRANDO, VERIFICA, DIVIDINDO, MONITORANDO);
     signal estado : estado_t := CALIBRANDO;
 
     signal rod    : unsigned(1 downto 0)  := (others => '0');
@@ -57,21 +60,29 @@ architecture Behavioral of Medidor_Comodo is
     signal base_r : unsigned(23 downto 0) := (others => '0');
     signal limiar : unsigned(23 downto 0) := (others => '0');
 
+    -- leitura registrada (quebra o caminho Mede -> MEF)
+    signal leit_r : unsigned(23 downto 0) := (others => '0');
+    signal novo_r : std_logic := '0';
+
     signal hits   : natural range 0 to 7 := 0;
     signal hold   : natural range 0 to HOLD_CICLOS := 0;
 
 begin
 
     process(clk)
-        variable leit  : unsigned(23 downto 0);
-        variable nmin  : unsigned(23 downto 0);
-        variable nmax  : unsigned(23 downto 0);
-        variable nsoma : unsigned(23 downto 0);
         variable rv    : unsigned(2 downto 0);
         variable qn    : unsigned(23 downto 0);
-        variable ok    : boolean;
     begin
         if rising_edge(clk) then
+
+            -- estagio 1: guarda a leitura e se ela esta na faixa valida
+            leit_r <= unsigned(cont2(23 downto 0));
+            if valido = '1' and unsigned(cont2) >= MIN_CICLOS
+                            and unsigned(cont2) <= MAX_CICLOS then
+                novo_r <= '1';
+            else
+                novo_r <= '0';
+            end if;
 
             if reset = '1' then
                 estado <= CALIBRANDO;
@@ -94,40 +105,37 @@ begin
 
                     ------------------------------------------------------------
                     when CALIBRANDO =>
-                        if valido = '1' then
-                            ok := (unsigned(cont2) >= MIN_CICLOS) and
-                                  (unsigned(cont2) <= MAX_CICLOS);
-                            if ok then
-                                leit := unsigned(cont2(23 downto 0));
-
-                                if rod = 0 then
-                                    nmin := leit;  nmax := leit;  nsoma := leit;
-                                else
-                                    if leit < vmin then nmin := leit; else nmin := vmin; end if;
-                                    if leit > vmax then nmax := leit; else nmax := vmax; end if;
-                                    nsoma := soma + leit;
-                                end if;
-
-                                if rod = 2 then
-                                    -- terceira rodada: confere se as 3 leituras concordam
-                                    if (nmax - nmin) > shift_right(nmax, TOL_SHIFT) then
-                                        rod  <= (others => '0');          -- instavel: recomeca
-                                        soma <= (others => '0');
-                                    else
-                                        soma   <= nsoma;
-                                        rod    <= "11";
-                                        quoc   <= (others => '0');
-                                        resto  <= (others => '0');
-                                        idx    <= 23;
-                                        estado <= DIVIDINDO;
-                                    end if;
-                                else
-                                    vmin <= nmin;
-                                    vmax <= nmax;
-                                    soma <= nsoma;
-                                    rod  <= rod + 1;
-                                end if;
+                        if novo_r = '1' then
+                            if rod = 0 then
+                                vmin <= leit_r;
+                                vmax <= leit_r;
+                                soma <= leit_r;
+                            else
+                                if leit_r < vmin then vmin <= leit_r; end if;
+                                if leit_r > vmax then vmax <= leit_r; end if;
+                                soma <= soma + leit_r;
                             end if;
+
+                            if rod = 2 then
+                                rod    <= "11";
+                                estado <= VERIFICA;
+                            else
+                                rod <= rod + 1;
+                            end if;
+                        end if;
+
+                    ------------------------------------------------------------
+                    when VERIFICA =>
+                        -- confere se as 3 leituras concordam
+                        if (vmax - vmin) > shift_right(vmax, TOL_SHIFT) then
+                            rod    <= (others => '0');            -- instavel: recomeca
+                            soma   <= (others => '0');
+                            estado <= CALIBRANDO;
+                        else
+                            quoc   <= (others => '0');
+                            resto  <= (others => '0');
+                            idx    <= 23;
+                            estado <= DIVIDINDO;
                         end if;
 
                     ------------------------------------------------------------
@@ -154,21 +162,16 @@ begin
 
                     ------------------------------------------------------------
                     when MONITORANDO =>
-                        if valido = '1' then
-                            ok := (unsigned(cont2) >= MIN_CICLOS) and
-                                  (unsigned(cont2) <= MAX_CICLOS);
-                            if ok then
-                                leit := unsigned(cont2(23 downto 0));
-                                if leit < limiar then
-                                    if hits + 1 >= CONFIRMA then
-                                        hold <= HOLD_CICLOS;              -- alguem passou!
-                                    end if;
-                                    if hits < 7 then
-                                        hits <= hits + 1;
-                                    end if;
-                                else
-                                    hits <= 0;
+                        if novo_r = '1' then
+                            if leit_r < limiar then
+                                if hits + 1 >= CONFIRMA then
+                                    hold <= HOLD_CICLOS;              -- alguem passou!
                                 end if;
+                                if hits < 7 then
+                                    hits <= hits + 1;
+                                end if;
+                            else
+                                hits <= 0;
                             end if;
                         end if;
 
