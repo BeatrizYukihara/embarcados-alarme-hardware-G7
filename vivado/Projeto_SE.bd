@@ -1,0 +1,656 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<bd:repository xmlns:bd="http://www.xilinx.com/bd" bd:BoundaryCRC="0x73D1AA7BE694022B" bd:device="xc7a35tcpg236-1" bd:isValidated="true" bd:synthFlowMode="Hierarchical" bd:tool_version="2018.2" bd:top="Projeto_SE" bd:version="1.00.a">
+
+  <spirit:component xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+    <spirit:vendor>xilinx.com</spirit:vendor>
+    <spirit:library>BlockDiagram</spirit:library>
+    <spirit:name>Projeto_SE</spirit:name>
+    <spirit:version>1.00.a</spirit:version>
+    <spirit:parameters>
+      <spirit:parameter>
+        <spirit:name>isTop</spirit:name>
+        <spirit:value spirit:format="bool" spirit:resolve="immediate">true</spirit:value>
+      </spirit:parameter>
+    </spirit:parameters>
+    <spirit:model>
+      <spirit:views>
+        <spirit:view>
+          <spirit:name>BlockDiagram</spirit:name>
+          <spirit:envIdentifier>:vivado.xilinx.com:</spirit:envIdentifier>
+          <spirit:hierarchyRef spirit:library="BlockDiagram" spirit:name="Projeto_SE_imp" spirit:vendor="xilinx.com" spirit:version="1.00.a"/>
+        </spirit:view>
+      </spirit:views>
+      <spirit:ports>
+        <spirit:port>
+          <spirit:name>reset_geral</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>central</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>degradacao_zona_1</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>degradacao_zona_2</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>degradacao_zona_3</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>degradacao_zona_4</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>alarme</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>falha_zona_2</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>falha_zona_3</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>falha_zona_4</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>zona_2_habilitada</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>zona_3_habilitada</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>zona_4_habilitada</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sensor_pir_alarme</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>entrada_sensor_PIR</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>entrada_echo_ultrassonico</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>reset_posicao_ultrassonico</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sensor_forca_alarme</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>entrada_sensor_forca</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>zona_1_habilitada</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sensor_optico_alarme</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>entrada_sensor_optico</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>falha_zona_1</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>seg</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>disparo</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>dtemp</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>stemp</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>clk</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>tempo_zona_geral</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+            <spirit:vector>
+              <spirit:left>1</spirit:left>
+              <spirit:right>0</spirit:right>
+            </spirit:vector>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>trigger_0</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>entrada_sensor_vibracao</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sensor_vibracao_alarme</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>entrada_sensor_microfone</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sensor_microfone_alarme</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>entrada_sensor_reed</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sensor_magnetico_alarme</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>entrada_sensor_capacitivo</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sensor_capacitivo_alarme</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>sensor_ultrassonico_alarme</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+            <spirit:vector>
+              <spirit:left>0</spirit:left>
+              <spirit:right>0</spirit:right>
+            </spirit:vector>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>buzzer</spirit:name>
+          <spirit:wire>
+            <spirit:direction>out</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+      </spirit:ports>
+    </spirit:model>
+  </spirit:component>
+
+  <spirit:design xmlns:spirit="http://www.spiritconsortium.org/XMLSchema/SPIRIT/1685-2009">
+    <spirit:vendor>xilinx.com</spirit:vendor>
+    <spirit:library>BlockDiagram</spirit:library>
+    <spirit:name>Projeto_SE_imp</spirit:name>
+    <spirit:version>1.00.a</spirit:version>
+    <spirit:componentInstances>
+      <spirit:componentInstance>
+        <spirit:instanceName>MEF_zonas_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="MEF_zonas" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_MEF_zonas_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>Zona_Geral_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="Zona_Geral" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_Zona_Geral_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>xlconstant_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="ip" spirit:name="xlconstant" spirit:vendor="xilinx.com" spirit:version="1.1"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_xlconstant_0_1</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>MEF_zonas_1</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="MEF_zonas" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_MEF_zonas_0_1</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>MEF_zonas_2</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="MEF_zonas" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_MEF_zonas_1_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>MEF_zonas_3</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="MEF_zonas" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_MEF_zonas_2_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>sensor_pir_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="sensor_pir" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_sensor_pir_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>Ultrassom_Top_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="Ultrassom_Top" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_Ultrassom_Top_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>sensor_forca_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="sensor_forca" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_sensor_forca_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>sensor_barreira_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="sensor_barreira" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_sensor_barreira_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>sensor_magnetico_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="sensor_magnetico" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_sensor_magnetico_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>sensor_vibracao_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="sensor_vibracao" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_sensor_vibracao_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>sensor_microfone_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="sensor_microfone" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_sensor_microfone_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>jingle_alarm_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="jingle_alarm" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_jingle_alarm_0_0</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+      <spirit:componentInstance>
+        <spirit:instanceName>sensor_capacitivo_0</spirit:instanceName>
+        <spirit:componentRef spirit:library="user" spirit:name="sensor_capacitivo" spirit:vendor="mackenzie.br" spirit:version="1.0"/>
+        <spirit:configurableElementValues>
+          <spirit:configurableElementValue spirit:referenceId="bd:xciName">Projeto_SE_sensor_capacitivo_0_1</spirit:configurableElementValue>
+        </spirit:configurableElementValues>
+      </spirit:componentInstance>
+    </spirit:componentInstances>
+    <spirit:adHocConnections>
+      <spirit:adHocConnection>
+        <spirit:name>reset_geral_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="reset_geral"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="RESET_BOTAO"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="RESET_BOTAO"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="RESET_BOTAO"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="RESET_BOTAO"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>central_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="central"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="CENTRAL"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="CENTRAL"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="CENTRAL"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="CENTRAL"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>xlconstant_0_dout</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="xlconstant_0" spirit:portRef="dout"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="ARM_ACEITO"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="DIAGNOSTICO_OK"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="RECONHECE_DEG"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="ARM_ACEITO"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="DIAGNOSTICO_OK"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="RECONHECE_DEG"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="ARM_ACEITO"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="DIAGNOSTICO_OK"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="RECONHECE_DEG"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="ARM_ACEITO"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="DIAGNOSTICO_OK"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="RECONHECE_DEG"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>MEF_zonas_0_SAIDA_ALARME</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="SAIDA_ALARME"/>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="z1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>MEF_zonas_0_SAIDA_DEGRADACAO</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="SAIDA_DEGRADACAO"/>
+        <spirit:externalPortReference spirit:portRef="degradacao_zona_1"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>MEF_zonas_1_SAIDA_ALARME</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="SAIDA_ALARME"/>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="z2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>MEF_zonas_2_SAIDA_ALARME</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="SAIDA_ALARME"/>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="z3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>MEF_zonas_3_SAIDA_ALARME</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="SAIDA_ALARME"/>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="z4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>MEF_zonas_1_SAIDA_DEGRADACAO</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="SAIDA_DEGRADACAO"/>
+        <spirit:externalPortReference spirit:portRef="degradacao_zona_2"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>MEF_zonas_2_SAIDA_DEGRADACAO</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="SAIDA_DEGRADACAO"/>
+        <spirit:externalPortReference spirit:portRef="degradacao_zona_3"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>MEF_zonas_3_SAIDA_DEGRADACAO</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="SAIDA_DEGRADACAO"/>
+        <spirit:externalPortReference spirit:portRef="degradacao_zona_4"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>Zona_Geral_0_alarme</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="alarme"/>
+        <spirit:externalPortReference spirit:portRef="alarme"/>
+        <spirit:internalPortReference spirit:componentRef="jingle_alarm_0" spirit:portRef="alarme"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>falha_zona_2_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="falha_zona_2"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="FALHA"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>falha_zona_3_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="falha_zona_3"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="FALHA"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>falha_zona_4_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="falha_zona_4"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="FALHA"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>zona_2_habilitada_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="zona_2_habilitada"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="ZONA_HABILITADA"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>zona_3_habilitada_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="zona_3_habilitada"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="ZONA_HABILITADA"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>zona_4_habilitada_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="zona_4_habilitada"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="ZONA_HABILITADA"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>sensor_pir_0_led</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="sensor_pir_0" spirit:portRef="led"/>
+        <spirit:externalPortReference spirit:portRef="sensor_pir_alarme"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="SENSOR_R"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>entrada_sensor_PIR_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="entrada_sensor_PIR"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_pir_0" spirit:portRef="pir"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>entrada_echo_ultrassonico_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="entrada_echo_ultrassonico"/>
+        <spirit:internalPortReference spirit:componentRef="Ultrassom_Top_0" spirit:portRef="echo"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>reset_posicao_ultrassonico_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="reset_posicao_ultrassonico"/>
+        <spirit:internalPortReference spirit:componentRef="Ultrassom_Top_0" spirit:portRef="btn_reset"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>sensor_forca_0_led</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="sensor_forca_0" spirit:portRef="led"/>
+        <spirit:externalPortReference spirit:portRef="sensor_forca_alarme"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="SENSOR_U"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>entrada_sensor_forca_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="entrada_sensor_forca"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_forca_0" spirit:portRef="pressao"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>zona_1_habilitada_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="zona_1_habilitada"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="ZONA_HABILITADA"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>sensor_barreira_0_led</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="sensor_barreira_0" spirit:portRef="led"/>
+        <spirit:externalPortReference spirit:portRef="sensor_optico_alarme"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="SENSOR_R"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>entrada_sensor_optico_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="entrada_sensor_optico"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_barreira_0" spirit:portRef="feixe"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>falha_zona_1_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="falha_zona_1"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="FALHA"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>seg_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="seg"/>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="seg"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>Zona_Geral_0_dtemp</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="dtemp"/>
+        <spirit:externalPortReference spirit:portRef="dtemp"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>Zona_Geral_0_stemp</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="stemp"/>
+        <spirit:externalPortReference spirit:portRef="stemp"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>Net</spirit:name>
+        <spirit:externalPortReference spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="CLK100MHZ"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_microfone_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_vibracao_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_magnetico_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="CLK100MHZ"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_forca_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_1" spirit:portRef="CLK100MHZ"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_barreira_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="CLK100MHZ"/>
+        <spirit:internalPortReference spirit:componentRef="Ultrassom_Top_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_pir_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="jingle_alarm_0" spirit:portRef="clk"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_capacitivo_0" spirit:portRef="clk"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>tempo_zona_geral_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="tempo_zona_geral"/>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="ajuste"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>Ultrassom_Top_0_trigger</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="Ultrassom_Top_0" spirit:portRef="trigger"/>
+        <spirit:externalPortReference spirit:portRef="trigger_0"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>entrada_sensor_vibracao_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="entrada_sensor_vibracao"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_vibracao_0" spirit:portRef="vibracao"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>sensor_vibracao_0_led</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="sensor_vibracao_0" spirit:portRef="led"/>
+        <spirit:externalPortReference spirit:portRef="sensor_vibracao_alarme"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="SENSOR_R"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>entrada_sensor_microfone_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="entrada_sensor_microfone"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_microfone_0" spirit:portRef="som"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>sensor_microfone_0_led</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="sensor_microfone_0" spirit:portRef="led"/>
+        <spirit:externalPortReference spirit:portRef="sensor_microfone_alarme"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_3" spirit:portRef="SENSOR_U"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>entrada_sensor_reed_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="entrada_sensor_reed"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_magnetico_0" spirit:portRef="reed"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>sensor_magnetico_0_led</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="sensor_magnetico_0" spirit:portRef="led"/>
+        <spirit:externalPortReference spirit:portRef="sensor_magnetico_alarme"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="SENSOR_R"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>Ultrassom_Top_0_alerta</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="Ultrassom_Top_0" spirit:portRef="alerta"/>
+        <spirit:externalPortReference spirit:portRef="sensor_ultrassonico_alarme"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_0" spirit:portRef="SENSOR_U"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>jingle_alarm_0_buzzer</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="jingle_alarm_0" spirit:portRef="buzzer"/>
+        <spirit:externalPortReference spirit:portRef="buzzer"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>Zona_Geral_0_disparo</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="Zona_Geral_0" spirit:portRef="disparo"/>
+        <spirit:externalPortReference spirit:portRef="disparo"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>sensor_capacitivo_0_led</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="sensor_capacitivo_0" spirit:portRef="led"/>
+        <spirit:externalPortReference spirit:portRef="sensor_capacitivo_alarme"/>
+        <spirit:internalPortReference spirit:componentRef="MEF_zonas_2" spirit:portRef="SENSOR_U"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>entrada_sensor_capacitivo_1</spirit:name>
+        <spirit:externalPortReference spirit:portRef="entrada_sensor_capacitivo"/>
+        <spirit:internalPortReference spirit:componentRef="sensor_capacitivo_0" spirit:portRef="touch"/>
+      </spirit:adHocConnection>
+    </spirit:adHocConnections>
+  </spirit:design>
+
+</bd:repository>
