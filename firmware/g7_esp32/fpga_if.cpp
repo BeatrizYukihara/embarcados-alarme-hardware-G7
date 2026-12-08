@@ -68,7 +68,8 @@ static void enfileirarEvento(const nucleo::Evento& e) {
     }
     snprintf(zonas + p, sizeof zonas - p, "]");
   }
-  char json[TAM_JSON_EVENTO];
+  // static: so a tarefa fpga chama esta funcao, entao nao precisa ficar na pilha
+  static char json[TAM_JSON_EVENTO];
   snprintf(json, sizeof json,
            "{\"event_id\":\"%s\",\"incident_id\":%s,\"seq\":%u,\"ts\":%s,\"uptime_ms\":%lu,"
            "\"zona\":%u,\"tipo\":\"%s\",\"estado\":\"%s\",\"degradado\":%s,\"motivo\":\"%s\","
@@ -102,7 +103,8 @@ static void tratarQuadro(const fpga::Recebido& r) {
   xSemaphoreGive(g_mtx);
 
   // 1º quadro depois do boot vira referência (o gerador não inventa eventos).
-  nucleo::Evento eventos[nucleo::MAX_EVENTOS_POR_QUADRO];
+  // static: 24 eventos de ~80 bytes estouravam a pilha da tarefa fpga no disparo
+  static nucleo::Evento eventos[nucleo::MAX_EVENTOS_POR_QUADRO];
   const size_t ne = gerador.processar(q, cmd, eventos);
   for (size_t i = 0; i < ne; i++) enfileirarEvento(eventos[i]);
   if (mudou) sinalizarEstadoMudou();

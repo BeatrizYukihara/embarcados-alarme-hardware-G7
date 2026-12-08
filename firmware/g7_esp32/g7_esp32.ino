@@ -17,6 +17,7 @@
 Compartilhado g;
 SemaphoreHandle_t g_mtx;
 volatile uint8_t g_travar = TRAVAR_NADA;
+static TaskHandle_t hFpga = nullptr, hCmd = nullptr, hRede = nullptr;
 
 void setup() {
   fpgaIniciar();  // uart com o FPGA
@@ -42,9 +43,9 @@ void setup() {
 #endif
 
   redeIniciar();
-  xTaskCreatePinnedToCore(tarefaFpga, "fpga", 4096, nullptr, 5, nullptr, 1);
-  xTaskCreatePinnedToCore(tarefaComandos, "comandos", 6144, nullptr, 4, nullptr, 1);
-  xTaskCreatePinnedToCore(tarefaRede, "rede", 6144, nullptr, 3, nullptr, 1);
+  xTaskCreatePinnedToCore(tarefaFpga, "fpga", PILHA_FPGA, nullptr, 5, &hFpga, 1);
+  xTaskCreatePinnedToCore(tarefaComandos, "comandos", PILHA_CMD, nullptr, 4, &hCmd, 1);
+  xTaskCreatePinnedToCore(tarefaRede, "rede", PILHA_REDE, nullptr, 3, &hRede, 1);
   Serial.println("[boot] tarefas iniciadas. Digite 'ajuda' no monitor serial.");
 }
 
@@ -57,6 +58,9 @@ static void status() {
   xSemaphoreGive(g_mtx);
   Serial.printf("MQTT %s | fila %u | relógio %s | quadros %u (ruins %u)\n", mqttConectado() ? "ok" : "off",
                 (unsigned)filaEventoTamanho(), relogioOk() ? "ok" : "sem NTP", (unsigned)cont, (unsigned)ruins);
+  // pilha que sobrou no pior momento desde o boot (em bytes); abaixo de ~1000 e perigoso
+  Serial.printf("pilha livre: fpga %u | comandos %u | rede %u\n", (unsigned)uxTaskGetStackHighWaterMark(hFpga),
+                (unsigned)uxTaskGetStackHighWaterMark(hCmd), (unsigned)uxTaskGetStackHighWaterMark(hRede));
   if (!valido) {
     Serial.println("FPGA: nenhum quadro recebido ainda");
     return;

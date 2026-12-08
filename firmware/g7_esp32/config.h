@@ -40,6 +40,13 @@
 #define CMD_RESPOSTA_TIMEOUT_MS  2000   // por tentativa (o FPGA desiste do arme em 1,5 s)
 #define CMD_ESTADO_TIMEOUT_MS    1500   // depois da resposta, espera o quadro com o estado efetivo
 
+// ===================== Pilha das tarefas (bytes) =====================
+// O disparo gera varios eventos de uma vez (JSON + gravacao na NVS): 4096 estourava a fpga.
+// Confira com o comando "status" no monitor serial (linha "pilha livre").
+#define PILHA_FPGA             8192
+#define PILHA_CMD              8192
+#define PILHA_REDE             8192
+
 // ===================== Watchdog =====================
 // Tarefas críticas inscritas no Task Watchdog (fpga, rede, comandos). Sem alimentar por esse
 // tempo, a ESP reinicia (panic = true). O Interrupt Watchdog já vem ligado no core (300 ms).
