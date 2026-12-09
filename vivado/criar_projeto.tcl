@@ -19,7 +19,10 @@ source $dir/Projeto_SE_bd.tcl
 validate_bd_design
 save_bd_design
 
-set wrapper [make_wrapper -files [get_files Projeto_SE.bd] -top]
+# leitor rfid (cartao/chaveiro desarma a central)
+source $dir/uart/integrar_cartao.tcl
+
+set wrapper [make_wrapper -files [get_files Projeto_SE.bd] -top -force]
 add_files -norecurse $wrapper
 set_property top Projeto_SE_wrapper [current_fileset]
 

@@ -219,6 +219,24 @@ set_property -dict {PACKAGE_PIN G2 IOSTANDARD LVCMOS33} [get_ports cm_cerca]
 set_property -dict {PACKAGE_PIN A17 IOSTANDARD LVCMOS33} [get_ports cm_estrobo]
 
 # ============================================================================
+# LEITOR RFID RC522 - PMOD JC (linha de cima) e botoes de cadastro
+# ============================================================================
+# JC1 - SDA (chip select)
+set_property -dict {PACKAGE_PIN K17 IOSTANDARD LVCMOS33} [get_ports rc522_cs_n]
+# JC2 - SCK
+set_property -dict {PACKAGE_PIN M18 IOSTANDARD LVCMOS33} [get_ports rc522_sck]
+# JC3 - MOSI
+set_property -dict {PACKAGE_PIN N17 IOSTANDARD LVCMOS33} [get_ports rc522_mosi]
+# JC4 - MISO
+set_property -dict {PACKAGE_PIN P18 IOSTANDARD LVCMOS33 PULLDOWN true} [get_ports rc522_miso]
+# JC7 - RST
+set_property -dict {PACKAGE_PIN L17 IOSTANDARD LVCMOS33} [get_ports rc522_rst_n]
+# BTNR - segurar + aproximar a tag: cadastra o cartao
+set_property -dict {PACKAGE_PIN T17 IOSTANDARD LVCMOS33} [get_ports btn_cad_cartao]
+# BTNL - segurar + aproximar a tag: cadastra o chaveiro
+set_property -dict {PACKAGE_PIN W19 IOSTANDARD LVCMOS33} [get_ports btn_cad_chaveiro]
+set_false_path -from [get_ports {rc522_miso btn_cad_cartao btn_cad_chaveiro}]
+# ============================================================================
 # DISPLAY DE 7 SEGMENTOS
 # ============================================================================
 
