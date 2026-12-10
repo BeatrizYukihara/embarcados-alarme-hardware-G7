@@ -17,6 +17,8 @@ architecture sim of tb_desarme_cartao is
   signal btn_cartao, btn_chaveiro : std_logic := '0';
   signal cs_n, sck, mosi, miso, rst_n : std_logic;
   signal pulso, tag_ok, tag_negada, leitor_ok : std_logic;
+  signal an_t   : std_logic_vector(3 downto 0) := "1111";
+  signal dp_out : std_logic;
 
   signal sw_arme : std_logic := '0';
   signal est     : std_logic_vector(2 downto 0);
@@ -32,11 +34,12 @@ begin
   clk <= not clk after 5 ns when not fim;
 
   dut: entity work.desarme_cartao
-    generic map (PULSO_MS => 30)
+    generic map (PULSO_MS => 30, CADASTRO_MS => 200)
     port map (
       clk => clk, rst => rst, btn_cartao => btn_cartao, btn_chaveiro => btn_chaveiro,
       rc522_cs_n => cs_n, rc522_sck => sck, rc522_mosi => mosi, rc522_miso => miso,
-      rc522_rst_n => rst_n, pulso_desarme => pulso, tag_ok => tag_ok,
+      rc522_rst_n => rst_n, an_in => an_t, dp_in => '1', dp_out => dp_out,
+      pulso_desarme => pulso, tag_ok => tag_ok,
       tag_negada => tag_negada, leitor_ok => leitor_ok);
 
   central: entity work.central_alarme
@@ -45,7 +48,7 @@ begin
       clk => clk, rst => rst, SW_ARME => sw_arme, BTN_DESARME => pulso, BTN_DESARME_N => '1',
       PED_ARMAR => '0', PED_DESARMAR => '0', AL_Z => "0000", SEL_ATRASO => "00",
       ESP_INDISP => '0', CENTRAL_ARMADA => armada, CENTRAL_EST => est, ORIGEM => origem,
-      ATRASO_S => open, SIRENE => open, CM_CERCA => open, CM_ESTROBO => open,
+      ATRASO_S => open, SIRENE => open, CM_ESTROBO => open,
       LED_ARMANDO => open, seg => open, dp => open, an => open);
 
   conta: process (pulso)
@@ -133,6 +136,14 @@ begin
       wait for n * 1 ms;
     end procedure;
     variable p0 : natural;
+    -- le o 2o e o 3o ponto: '1' = aceso
+    procedure le_pontos(variable p2, p3 : out std_logic) is
+    begin
+      an_t <= "1011"; wait for 20 ns; p2 := not dp_out;
+      an_t <= "1101"; wait for 20 ns; p3 := not dp_out;
+      an_t <= "1111";
+    end procedure;
+    variable p2, p3, pa : std_logic;
   begin
     wait for 100 ns;
     rst <= '0';
@@ -147,9 +158,13 @@ begin
     uid_tag <= x"DEADBEEF"; presente <= true;
     espera_ms(40);
     confere(tag_negada = '1', "tag desconhecida negada");
+    le_pontos(p2, p3);
+    confere(p2 = '1' and p3 = '0', "2o ponto aceso com tag na antena");
     confere(pulsos = 0 and est = "010", "tag desconhecida nao desarma");
     presente <= false;
     espera_ms(60);
+    le_pontos(p2, p3);
+    confere(p2 = '0' and p3 = '0', "pontos apagados sem tag");
 
     -- cartao cadastrado
     uid_tag <= x"7B8B7193"; presente <= true;
@@ -173,12 +188,21 @@ begin
     -- cadastro: segura BTNR e aproxima uma tag nova
     sw_arme <= '0'; espera_ms(40); sw_arme <= '1'; espera_ms(40);
     btn_cartao <= '1'; espera_ms(20);
+    le_pontos(pa, p3);
+    espera_ms(256);
+    le_pontos(p2, p3);
+    confere(pa /= p2 and p3 = '0', "2o ponto pisca esperando a tag");
     uid_tag <= x"CAFE0001"; presente <= true;
     espera_ms(60);
     confere(pulsos = 2 and est = "010", "cadastrar nao desarma");
     btn_cartao <= '0';
     presente <= false;
     espera_ms(60);
+    le_pontos(p2, p3);
+    confere(p2 = '1' and p3 = '1', "2o e 3o pontos depois do cadastro");
+    espera_ms(200);
+    le_pontos(p2, p3);
+    confere(p2 = '0' and p3 = '0', "aviso de cadastro apaga sozinho");
 
     uid_tag <= x"7B8B7193"; presente <= true;
     espera_ms(60);

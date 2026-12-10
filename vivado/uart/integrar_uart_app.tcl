@@ -61,7 +61,7 @@ foreach p {botao_desarme_casa reconhece_deg modo_teste injeta_r injeta_u injeta_
 }
 if {[get_bd_ports -quiet display_seg] eq ""} { create_bd_port -dir O -from 6 -to 0 display_seg }
 if {[get_bd_ports -quiet display_an] eq ""} { create_bd_port -dir O -from 3 -to 0 display_an }
-foreach p {display_dp cm_cerca cm_estrobo} {
+foreach p {display_dp cm_estrobo} {
   if {[get_bd_ports -quiet $p] eq ""} { create_bd_port -dir O $p }
 }
 
@@ -105,7 +105,6 @@ liga [pin central_0/CENTRAL_EST] [pin esp_link2_0/central_est]
 liga [pin central_0/ORIGEM] [pin esp_link2_0/origem]
 liga [pin central_0/ATRASO_S] [pin esp_link2_0/atraso_s]
 liga [pin central_0/LED_ARMANDO] [porta dtemp]
-liga [pin central_0/CM_CERCA] [porta cm_cerca]
 liga [pin central_0/CM_ESTROBO] [porta cm_estrobo]
 liga [pin central_0/seg] [porta display_seg]
 liga [pin central_0/dp] [porta display_dp]

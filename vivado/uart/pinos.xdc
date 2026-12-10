@@ -1,4 +1,3 @@
-
 # ============================================================================
 # ARQUIVO DE RESTRICOES (.xdc) - BASYS 3 REV B
 # Clock, botoes, sensores, switches, LEDs e comunicacao ESP32
@@ -25,11 +24,11 @@ set_property IOSTANDARD LVCMOS33 [get_ports reset_posicao_ultrassonico]
 # ============================================================================
 
 # Sensor ultrassonico - ECHO
-set_property PACKAGE_PIN A15 [get_ports entrada_echo_ultrassonico]
+set_property PACKAGE_PIN P18 [get_ports entrada_echo_ultrassonico]
 set_property IOSTANDARD LVCMOS33 [get_ports entrada_echo_ultrassonico]
 
 # Sensor ultrassonico - TRIGGER
-set_property PACKAGE_PIN G3 [get_ports trigger_0]
+set_property PACKAGE_PIN N17 [get_ports trigger_0]
 set_property IOSTANDARD LVCMOS33 [get_ports trigger_0]
 
 # Sensor de vibracao
@@ -37,14 +36,14 @@ set_property PACKAGE_PIN C15 [get_ports entrada_sensor_vibracao]
 set_property IOSTANDARD LVCMOS33 [get_ports entrada_sensor_vibracao]
 
 # Sensor PIR
-set_property PACKAGE_PIN A14 [get_ports entrada_sensor_PIR]
+set_property PACKAGE_PIN M18 [get_ports entrada_sensor_PIR]
 set_property IOSTANDARD LVCMOS33 [get_ports entrada_sensor_PIR]
 
-# Sensor optico - ALTERADO PARA R18
+# Sensor optico
 set_property PACKAGE_PIN R18 [get_ports entrada_sensor_optico]
 set_property IOSTANDARD LVCMOS33 [get_ports entrada_sensor_optico]
 
-# Sensor de forca - ALTERADO PARA P17
+# Sensor de forca
 set_property PACKAGE_PIN P17 [get_ports entrada_sensor_forca]
 set_property IOSTANDARD LVCMOS33 [get_ports entrada_sensor_forca]
 
@@ -60,8 +59,8 @@ set_property IOSTANDARD LVCMOS33 [get_ports entrada_sensor_capacitivo]
 set_property PACKAGE_PIN B15 [get_ports entrada_sensor_reed]
 set_property IOSTANDARD LVCMOS33 [get_ports entrada_sensor_reed]
 
-# Buzzer - REALOCADO DE L3 PARA H1
-set_property PACKAGE_PIN H1 [get_ports buzzer]
+# Buzzer - JA10
+set_property PACKAGE_PIN G3 [get_ports buzzer]
 set_property IOSTANDARD LVCMOS33 [get_ports buzzer]
 
 # ============================================================================
@@ -131,16 +130,16 @@ set_property PACKAGE_PIN W18 [get_ports degradacao_zona_4]
 set_property IOSTANDARD LVCMOS33 [get_ports degradacao_zona_4]
 
 # Indicadores dos sensores
-set_property PACKAGE_PIN V14 [get_ports sensor_pir_alarme]
+set_property PACKAGE_PIN U15 [get_ports sensor_pir_alarme]
 set_property IOSTANDARD LVCMOS33 [get_ports sensor_pir_alarme]
 
-set_property PACKAGE_PIN V13 [get_ports sensor_ultrassonico_alarme]
+set_property PACKAGE_PIN U14 [get_ports sensor_ultrassonico_alarme]
 set_property IOSTANDARD LVCMOS33 [get_ports sensor_ultrassonico_alarme]
 
-set_property PACKAGE_PIN U14 [get_ports sensor_optico_alarme]
+set_property PACKAGE_PIN V14 [get_ports sensor_optico_alarme]
 set_property IOSTANDARD LVCMOS33 [get_ports sensor_optico_alarme]
 
-set_property PACKAGE_PIN U15 [get_ports sensor_forca_alarme]
+set_property PACKAGE_PIN V13 [get_ports sensor_forca_alarme]
 set_property IOSTANDARD LVCMOS33 [get_ports sensor_forca_alarme]
 
 set_property PACKAGE_PIN V3 [get_ports sensor_magnetico_alarme]
@@ -166,22 +165,21 @@ set_property PACKAGE_PIN L1 [get_ports stemp]
 set_property IOSTANDARD LVCMOS33 [get_ports stemp]
 
 # ============================================================================
-# UART COM ESP32 - CONECTOR JXADC
+# UART COM ESP32 - CONECTOR JXADC (fileira inferior)
 # ============================================================================
 
-# RX - FPGA recebe dados do ESP32
+# RX - JXADC7
 set_property PACKAGE_PIN K3 [get_ports esp_rx_pin]
 set_property IOSTANDARD LVCMOS33 [get_ports esp_rx_pin]
 
-# TX - FPGA transmite dados para o ESP32
-set_property PACKAGE_PIN J3 [get_ports esp_tx_pin]
+# TX - JXADC8
+set_property PACKAGE_PIN M3 [get_ports esp_tx_pin]
 set_property IOSTANDARD LVCMOS33 [get_ports esp_tx_pin]
 
-# ENABLE
-set_property PACKAGE_PIN L3 [get_ports esp_en_pin]
+# ENABLE - JXADC9
+set_property PACKAGE_PIN M1 [get_ports esp_en_pin]
 set_property IOSTANDARD LVCMOS33 [get_ports esp_en_pin]
 
-# Restricao de timing UART
 set_false_path -from [get_ports esp_rx_pin]
 
 # ============================================================================
@@ -212,30 +210,36 @@ set_property -dict {PACKAGE_PIN U1 IOSTANDARD LVCMOS33} [get_ports injeta_u]
 # Injecao do sensor F - SW14
 set_property -dict {PACKAGE_PIN T1 IOSTANDARD LVCMOS33} [get_ports injeta_f]
 
-# Contramedida cerca - G2
-set_property -dict {PACKAGE_PIN G2 IOSTANDARD LVCMOS33} [get_ports cm_cerca]
-
-# Contramedida estrobo
-set_property -dict {PACKAGE_PIN A17 IOSTANDARD LVCMOS33} [get_ports cm_estrobo]
+# Contramedida estrobo - JXADC2
+set_property -dict {PACKAGE_PIN L3 IOSTANDARD LVCMOS33} [get_ports cm_estrobo]
 
 # ============================================================================
-# LEITOR RFID RC522 - PMOD JC (linha de cima) e botoes de cadastro
+# LEITOR RFID RC522 - PMOD JA (fileira superior + JA7)
 # ============================================================================
-# JC1 - SDA (chip select)
-set_property -dict {PACKAGE_PIN K17 IOSTANDARD LVCMOS33} [get_ports rc522_cs_n]
-# JC2 - SCK
-set_property -dict {PACKAGE_PIN M18 IOSTANDARD LVCMOS33} [get_ports rc522_sck]
-# JC3 - MOSI
-set_property -dict {PACKAGE_PIN N17 IOSTANDARD LVCMOS33} [get_ports rc522_mosi]
-# JC4 - MISO
-set_property -dict {PACKAGE_PIN P18 IOSTANDARD LVCMOS33 PULLDOWN true} [get_ports rc522_miso]
-# JC7 - RST
-set_property -dict {PACKAGE_PIN L17 IOSTANDARD LVCMOS33} [get_ports rc522_rst_n]
-# BTNR - segurar + aproximar a tag: cadastra o cartao
+
+# JA1 - SCK
+set_property -dict {PACKAGE_PIN J1 IOSTANDARD LVCMOS33} [get_ports rc522_sck]
+
+# JA2 - MOSI
+set_property -dict {PACKAGE_PIN L2 IOSTANDARD LVCMOS33} [get_ports rc522_mosi]
+
+# JA3 - MISO
+set_property -dict {PACKAGE_PIN J2 IOSTANDARD LVCMOS33 PULLDOWN true} [get_ports rc522_miso]
+
+# JA4 - SDA (chip select)
+set_property -dict {PACKAGE_PIN G2 IOSTANDARD LVCMOS33} [get_ports rc522_cs_n]
+
+# JA7 - RST
+set_property -dict {PACKAGE_PIN H1 IOSTANDARD LVCMOS33} [get_ports rc522_rst_n]
+
+# BTNR - Cadastro do cartao
 set_property -dict {PACKAGE_PIN T17 IOSTANDARD LVCMOS33} [get_ports btn_cad_cartao]
-# BTNL - segurar + aproximar a tag: cadastra o chaveiro
+
+# BTNL - Cadastro do chaveiro
 set_property -dict {PACKAGE_PIN W19 IOSTANDARD LVCMOS33} [get_ports btn_cad_chaveiro]
+
 set_false_path -from [get_ports {rc522_miso btn_cad_cartao btn_cad_chaveiro}]
+
 # ============================================================================
 # DISPLAY DE 7 SEGMENTOS
 # ============================================================================

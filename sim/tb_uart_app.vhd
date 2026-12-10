@@ -88,7 +88,7 @@ begin
     port map (clk => clk, rst => rst, SW_ARME => sw_arme, BTN_DESARME => btn_des, BTN_DESARME_N => btn_casa_n,
               PED_ARMAR => ped_armar, PED_DESARMAR => ped_desarmar, AL_Z => al_central, SEL_ATRASO => sel_atraso,
               ESP_INDISP => esp_indisp, CENTRAL_ARMADA => armada, CENTRAL_EST => central_est, ORIGEM => origem,
-              ATRASO_S => atraso_s, SIRENE => sirene, CM_CERCA => open, CM_ESTROBO => open, LED_ARMANDO => open,
+              ATRASO_S => atraso_s, SIRENE => sirene, CM_ESTROBO => open, LED_ARMANDO => open,
               seg => open, dp => open, an => open);
 
   u_e : entity work.esp_link2

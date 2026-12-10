@@ -23,16 +23,32 @@
 
 ## ESP32
 
-- UART 115200 no JXADC: FPGA XA1 (J3) → GPIO16, GPIO17 → FPGA XA7 (K3). As duas placas são 3,3 V, então a ligação é direta.
-- EN da ESP32 no XA2 (L3), com resistor de 330 Ω em série: o FPGA reseta a ESP depois de 3 s sem quadro.
+- UART 115200 no JXADC: FPGA XA8 (M3) → GPIO16, GPIO17 → FPGA XA7 (K3). As duas placas são 3,3 V, então a ligação é direta.
+- EN da ESP32 no XA9 (M1), com resistor de 330 Ω em série: o FPGA reseta a ESP depois de 3 s sem quadro.
 - Para gravar a ESP pelo USB, tire o fio do EN.
+
+## Leitor RFID (RC522)
+
+O RC522 é 3,3 V: alimentar pelo 3,3 V do Pmod JA, nunca em 5 V.
+
+| RC522 | Pmod JA | pino FPGA |
+|---|---|---|
+| SCK | JA1 | J1 |
+| MOSI | JA2 | L2 |
+| MISO | JA3 | J2 |
+| SDA | JA4 | G2 |
+| GND | JA5 | GND |
+| 3.3V | JA6 | 3,3 V |
+| RST | JA7 | H1 |
+| IRQ | não liga | - |
+
+Cartão ou chaveiro cadastrado desarma a central direto no FPGA (sem ESP e sem rede). Para cadastrar outra tag: segurar BTNR (cartão) ou BTNL (chaveiro) e aproximar.
 
 ## Contramedidas
 
 | saída | pino | driver | carga |
 |---|---|---|---|
-| buzzer | JA7 (H1) | transistor NPN (ex.: BC337) + resistor de base 1 kΩ | buzzer 5 V |
-| estrobo | JB8 (A17) | habilita o 555; saída do 555 no gate de um MOSFET logic-level (ex.: IRLZ44N) | LED 10 W / 12 V |
-| cerca | JA4 (G2) | optoacoplador (ex.: PC817) + relé | módulo da cerca, isolado do FPGA |
+| buzzer | JA10 (G3) | transistor NPN (ex.: BC337) + resistor de base 1 kΩ | buzzer 5 V |
+| estrobo + cerca | XA2 (L3) | um sinal só: habilita o 555 do estrobo (MOSFET logic-level, ex.: IRLZ44N) e, pelo optoacoplador (ex.: PC817) + relé, a cerca | LED 10 W / 12 V e módulo da cerca, isolados do FPGA |
 
 A cerca só é ligada em alta tensão com o professor presente. Na bancada, a saída aciona só o relé ou um LED.

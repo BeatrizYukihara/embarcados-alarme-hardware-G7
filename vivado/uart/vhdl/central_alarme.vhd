@@ -29,8 +29,7 @@ entity central_alarme is
     ORIGEM       : out std_logic_vector(2 downto 0);
     ATRASO_S     : out std_logic_vector(6 downto 0);
     SIRENE       : out std_logic;
-    CM_CERCA     : out std_logic;
-    CM_ESTROBO   : out std_logic;
+    CM_ESTROBO   : out std_logic;  -- estrobo e cerca: mesmo circuito, mesma saida
     LED_ARMANDO  : out std_logic;
     seg          : out std_logic_vector(6 downto 0);
     dp           : out std_logic;
@@ -216,7 +215,6 @@ begin
   ORIGEM         <= r_origem;
   ATRASO_S       <= std_logic_vector(t_atraso);
   SIRENE         <= '1' when est = DISPARO else '0';
-  CM_CERCA       <= '1' when est = DISPARO else '0';
   CM_ESTROBO     <= '1' when est = DISPARO else '0';
   LED_ARMANDO    <= '1' when est = ARMANDO or est = ATRASO else '0';
 
