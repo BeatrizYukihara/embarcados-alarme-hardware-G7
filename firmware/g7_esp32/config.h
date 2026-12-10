@@ -3,9 +3,9 @@
 
 // ===================== UART com a Basys 3 =====================
 // 3,3 V dos dois lados, GND comum. Resistor de 330 R em série no fio do EN.
-//   GPIO16 (RX2) <- JA1 (J1) esp_tx_pin
-//   GPIO17 (TX2) -> JA2 (L2) esp_rx_pin
-//   EN           <- JA3 (J2) esp_en_pin  (tire este fio na hora de gravar pela IDE)
+//   GPIO16 (RX2) <- XA8 (M3) esp_tx_pin
+//   GPIO17 (TX2) -> XA7 (K3) esp_rx_pin
+//   EN           <- XA9 (M1) esp_en_pin  (tire este fio na hora de gravar pela IDE)
 #define PIN_UART_RX       16
 #define PIN_UART_TX       17
 #define UART_FPGA_BAUD    115200
