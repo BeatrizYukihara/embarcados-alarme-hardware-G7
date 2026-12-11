@@ -5,7 +5,7 @@ Placa: Basys 3 (xc7a35tcpg236-1), Vivado 2018.2.
 
 A parte web (ponte MQTT, banco e painel) fica em [embarcados-alarme-web-G7](https://github.com/BeatrizYukihara/embarcados-alarme-web-G7).
 
-Vídeo: https://youtu.be/JeXXID9FUMk
+Vídeo: [https://youtu.be/JeXXID9FUMk](https://youtu.be/m5zOiykTWOs)
 
 ## Pastas
 
